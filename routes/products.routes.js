@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { authenticateToken } from "../middlewares/auth.middleware.js";
 import {
     getProducts,
     getProductById,
@@ -7,6 +8,7 @@ import {
 } from "../controllers/products.controller.js";
 
 const router = Router();
+router.use(authenticateToken);
 
 router.get("/", getProducts);
 router.get("/:id", getProductById);

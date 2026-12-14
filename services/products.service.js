@@ -1,27 +1,14 @@
-const products = [
-  { id: "1", title: "Producto de prueba", price: 10, category: "prueba" },
-];
+import {
+  findAll,
+  findById,
+  create,
+  deleteById,
+} from "../models/products.model.js";
 
-export const getAllProducts = () => products;
+export const getAllProducts = () => findAll();
 
-export const getProductById = (id) =>
-  products.find((product) => product.id === id) ?? null;
+export const getProductById = (id) => findById(id);
 
-export const addProduct = (productData) => {
-  const newProduct = {
-    id: String(Date.now()),
-    ...productData,
-  };
+export const addProduct = (productData) => create(productData);
 
-  products.push(newProduct);
-  return newProduct;
-};
-
-export const removeProduct = (id) => {
-  const index = products.findIndex((product) => product.id === id);
-
-  if (index === -1) return false;
-
-  products.splice(index, 1);
-  return true;
-};
+export const removeProduct = (id) => deleteById(id);

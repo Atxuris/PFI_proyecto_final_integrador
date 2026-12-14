@@ -33,6 +33,19 @@ app.use((req, res, next) => {
     });
 });
 
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    res.status(500).json({
+        error: "Error interno del servidor",
+        message: "No se pudo completar la solicitud",
+    });
+});
+
 app.listen(PORT, () => {
     console.log(`Servidor en http://localhost:${PORT}`);
 });
