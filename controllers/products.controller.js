@@ -1,6 +1,7 @@
 import {
   getAllProducts,
   getProductById as findProductById,
+  updateProduct as saveProduct,
   addProduct,
   removeProduct,
 } from "../services/products.service.js";
@@ -21,7 +22,7 @@ export const getProductById = async (req, res) => {
 };
 
 export const createProduct = async (req, res) => {
-  const { title, price, category } = req.body;
+  const { title, price, category } = req.body ?? {};
 
   if (
     typeof title !== "string" ||
@@ -45,6 +46,37 @@ export const createProduct = async (req, res) => {
 
   res.status(201).json(product);
 };
+
+export const updateProduct = async (req, res) => {
+  const { title, price, category } = req.body ?? {};
+
+  if (
+    typeof title !== "string" ||
+    !title.trim() ||
+    typeof price !== "number" ||
+    !Number.isFinite(price) ||
+    price <= 0 ||
+    typeof category !== "string" ||
+    !category.trim()
+  ) {
+    return res.status(400).json({
+      message: "Se requieren title, price positivo y category",
+    });
+  }
+
+  const product = await saveProduct(req.params.id, {
+    title: title.trim(),
+    price,
+    category: category.trim(),
+  });
+
+  if (!product) {
+    return res.status(404).json({ message: "Producto no encontrado" });
+  }
+
+  res.status(200).json(product);
+};
+
 
 export const deleteProduct = async (req, res) => {
   const deleted = await removeProduct(req.params.id);

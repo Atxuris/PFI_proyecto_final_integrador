@@ -40,9 +40,23 @@ app.use((err, req, res, next) => {
         return next(err);
     }
 
-    res.status(500).json({
-        error: "Error interno del servidor",
-        message: "No se pudo completar la solicitud",
+    const errorStatus = err.status ?? err.statusCode;
+    const statusCode =
+        Number.isInteger(errorStatus) && errorStatus >= 400 && errorStatus < 500
+            ? errorStatus
+            : 500;
+
+    res.status(statusCode).json({
+        error:
+            statusCode === 500
+                ? "Error interno del servidor"
+                : "Solicitud inválida",
+        message:
+            statusCode === 400
+                ? "El cuerpo de la solicitud debe ser JSON válido"
+                : statusCode === 500
+                    ? "No se pudo completar la solicitud"
+                    : "No se pudo procesar la solicitud",
     });
 });
 

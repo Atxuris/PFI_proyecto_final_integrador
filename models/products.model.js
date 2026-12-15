@@ -33,6 +33,22 @@ export const create = async (productData) => {
     };
 };
 
+export const updateById = async (id, productData) => {
+    const productRef = productsCollection.doc(id);
+    const document = await productRef.get();
+
+    if (!document.exists) {
+        return null;
+    }
+
+    await productRef.set(productData);
+
+    return {
+        ...productData,
+        id: document.id,
+    };
+};
+
 export const deleteById = async (id) => {
     const productRef = productsCollection.doc(id);
     const document = await productRef.get();
