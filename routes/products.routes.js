@@ -4,6 +4,7 @@ import {
     getProducts,
     getProductById,
     createProduct,
+    updateProduct,
     deleteProduct,
 } from "../controllers/products.controller.js";
 
