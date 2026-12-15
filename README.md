@@ -36,8 +36,6 @@ ADMIN_EMAIL=admin@ejemplo.com
 ADMIN_PASSWORD=reemplazar_por_una_contrasena_segura
 ```
 
-La clave JSON de la cuenta de servicio y el archivo `.env` contienen información privada. No los subas a GitHub.
-
 Inicia el servidor en desarrollo:
 
 ```bash
